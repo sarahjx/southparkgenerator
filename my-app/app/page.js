@@ -13,13 +13,31 @@ import { useState } from "react";
 import styles from "./page.module.css";
 
 export default function Home() {
-	function fetchData() {
+  const [episodes, setEpisodes] = useState([]);
+
+	  async function fetchData() {
+    try {
+      const response = await fetch("https://spapi.dev/api/episodes?page=1&pageSize=5");
+      if (!response.ok) throw new Error(`Response status: ${response.status}`);
+      const result = await response.json();
+      setEpisodes(result.data); 
+    } catch (error) {
+      console.error(error.message);
+    }
+  }
+
+	function clearData() {
+		setEpisodes([]);
+		}
+
+  function fetchData() {
 		console.log("this button will grab data");
 		}
+		
 	function clearData() {
 		console.log("this button will delete data");
 		}
-    
+
   return (
     <div>
       <button onClick={fetchData}>Fetch South Park Stuff</button>
