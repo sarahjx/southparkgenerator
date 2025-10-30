@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# South Park Episode Generator
+
+A Next.js web application that generates random South Park episodes to watch. Built with React and the [South Park API](https://southparkapi.com/).
+
+## Features
+
+- 🎲 Generate a random South Park episode
+- 📺 Display episode details (name, season, episode number, description)
+- 👥 Show characters featured in each episode
+- 🖼️ Display episode thumbnail
+- 🎨 Beautiful pink-themed UI with South Park aesthetic
+- 📱 Fully responsive design
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ installed
+- npm or yarn package manager
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd southpark_generator
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The easiest way to deploy this app is using [Vercel](https://vercel.com):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push your code to GitHub
+2. Import your repository on [Vercel](https://vercel.com/new)
+3. **Important**: Set the Root Directory to `southpark_generator` in Vercel's project settings
+4. Vercel will automatically detect Next.js and configure the deployment
+5. Click Deploy!
+
+The app will be live at `https://your-app.vercel.app`
+
+**Note**: If you get an error about Next.js not being detected, make sure the Root Directory setting in Vercel project settings matches the folder containing `package.json` (`southpark_generator`).
+
+### Deploy from CLI
+
+Alternatively, you can deploy using the Vercel CLI:
+
+```bash
+npm i -g vercel
+vercel
+```
+
+## Learn More
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [South Park API Documentation](https://southparkapi.com/)
+- [Vercel Deployment Guide](https://vercel.com/docs)

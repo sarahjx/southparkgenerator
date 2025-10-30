@@ -21,22 +21,27 @@ export default function Home() {
     try {
       setLoading(true);
       
-      // Total episodes from the API (based on metadata)
-      const TOTAL_EPISODES = 314;
-      const randomEpisodeId = Math.floor(Math.random() * TOTAL_EPISODES) + 1;
-      console.log('fetchData: Fetching episode ID:', randomEpisodeId);
+      // Fetch page 1 to get the metadata with last_page
+      const metaResponse = await fetch(`https://spapi.dev/api/episodes?page=1&pageSize=10`);
+      if (!metaResponse.ok) throw new Error(`Response status: ${metaResponse.status}`);
+      const metaResult = await metaResponse.json();
+      
+      const MAX_PAGE = metaResult.meta.last_page;
+      const randomPage = Math.floor(Math.random() * MAX_PAGE) + 1;
+      console.log('fetchData:', { MAX_PAGE, randomPage });
 
-      // Fetch a random episode directly by ID
-      const response = await fetch(`https://spapi.dev/api/episodes/${randomEpisodeId}`);
+      // Fetch a random page
+      const response = await fetch(`https://spapi.dev/api/episodes?page=${randomPage}&pageSize=10`);
       if (!response.ok) throw new Error(`Response status: ${response.status}`);
       const result = await response.json();
-      const randomEpisode = result.data;
       
+      // Pick a random episode from the page
+      const randomEpisode = result.data[Math.floor(Math.random() * result.data.length)];
       setEpisode(randomEpisode);
 
-      // Fetch character names (limit to first 10 to avoid rate limits)
+      // Fetch character names (limit to first 5 to avoid rate limits)
       if (randomEpisode.characters && randomEpisode.characters.length > 0) {
-        const limitedCharacters = randomEpisode.characters.slice(0, 10);
+        const limitedCharacters = randomEpisode.characters.slice(0, 5);
         const characterPromises = limitedCharacters.map(async (url) => {
           try {
             const response = await fetch(url);
