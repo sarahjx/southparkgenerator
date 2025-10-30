@@ -31,10 +31,17 @@ export default function Home() {
 		}
 
   return (
-    <div>
-      <button onClick={fetchData}>Fetch South Park Stuff</button>
-      <br /><br />
-      <button onClick={clearData}>Clear South Park Stuff</button>
+    <div className={styles.container}>
+      <header className={styles.header}>
+        <h1 className={styles.title}>South Park Episode Generator</h1>
+        <p className={styles.subtitle}>Generate a random 10 episodes to watch!</p>
+      </header>
+      <div className={styles.actions}>
+        <button className={styles.buttonPrimary} onClick={fetchData}>Generate Episodes</button>
+        {episodes.length > 0 && (
+          <button className={styles.buttonSecondary} onClick={clearData}>Clear</button>
+        )}
+      </div>
       <br /><br />
       <EpisodeList episodes={episodes} />
     </div>
@@ -64,9 +71,9 @@ export default function Home() {
     <ul className={styles.list}>
       {episodes.map((ep) => (
         <li key={ep.id} className={styles.item}>
-          <h3>{ep.name}</h3>                   
-          <p>Season: {ep.season} | Episode: {ep.episode}</p>             
-          <p>{ep.description}</p>
+          <h3 className={styles.name}>{ep.name}</h3>
+          <p className={styles.meta}>Season: {ep.season} | Episode: {ep.episode}</p>
+          <p className={styles.description}>{ep.description}</p>
           <img
             src={sanitizeWikiaImageUrl(ep.thumbnail_url)}
             alt={ep.name}
