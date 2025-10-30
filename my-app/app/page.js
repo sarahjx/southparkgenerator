@@ -5,16 +5,25 @@
 // - A single responsive breakpoint
 // - Proper styling and organization
 
+// API chosen: South Park API (https://southparkapi.com/)
+
 "use client";
 
 import { useState } from "react";
 import styles from "./page.module.css";
 
 export default function Home() {
+	function fetchData() {
+		console.log("this button will grab data");
+		}
+	function clearData() {
+		console.log("this button will delete data");
+		}
+    
   return (
     <div>
-      <button>Fetch Disney Stuff</button>
-      <button>Clear Disney Stuff</button>
+      <button onClick={fetchData}>Fetch South Park Stuff</button>
+      <button onClick={clearData}>Clear South Park Stuff</button>
     </div>
   );
 }
