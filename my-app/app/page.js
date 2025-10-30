@@ -15,16 +15,21 @@ import styles from "./page.module.css";
 export default function Home() {
   const [episodes, setEpisodes] = useState([]);
 
-	  async function fetchData() {
-    try {
-      const response = await fetch("https://spapi.dev/api/episodes?page=1&pageSize=5");
-      if (!response.ok) throw new Error(`Response status: ${response.status}`);
-      const result = await response.json();
-      setEpisodes(result.data); 
-    } catch (error) {
-      console.error(error.message);
+    async function fetchData() {
+      try {
+        const PAGE_SIZE = 10;
+        const MAX_PAGE = 12; 
+        const randomPage = Math.floor(Math.random() * MAX_PAGE) + 1;
+
+  console.log('fetchData:', { PAGE_SIZE, randomPage });
+  const response = await fetch(`https://spapi.dev/api/episodes?page=${randomPage}&pageSize=${PAGE_SIZE}`);
+        if (!response.ok) throw new Error(`Response status: ${response.status}`);
+        const result = await response.json();
+        setEpisodes(result.data);
+      } catch (error) {
+        console.error(error.message);
+      }
     }
-  }
 
 	function clearData() {
 		setEpisodes([]);
@@ -34,10 +39,10 @@ export default function Home() {
     <div className={styles.container}>
       <header className={styles.header}>
         <h1 className={styles.title}>South Park Episode Generator</h1>
-        <p className={styles.subtitle}>Generate a random 10 episodes to watch!</p>
+  <p className={styles.subtitle}>Generate a 10 random episodes to watch!</p>
       </header>
       <div className={styles.actions}>
-        <button className={styles.buttonPrimary} onClick={fetchData}>Generate Episodes</button>
+  <button className={styles.buttonPrimary} onClick={fetchData}>Generate Episode</button>
         {episodes.length > 0 && (
           <button className={styles.buttonSecondary} onClick={clearData}>Clear</button>
         )}
