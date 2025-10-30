@@ -30,14 +30,6 @@ export default function Home() {
 		setEpisodes([]);
 		}
 
-  function fetchData() {
-		console.log("this button will grab data");
-		}
-		
-	function clearData() {
-		console.log("this button will delete data");
-		}
-
   return (
     <div>
       <button onClick={fetchData}>Fetch South Park Stuff</button>
