@@ -45,6 +45,21 @@ export default function Home() {
       return <p>No episodes to display.</p>;
     }
 
+    // function to get rid of /revision/... segment in Wikia/Fandom image URLs
+     function sanitizeWikiaImageUrl(url) {
+      if (!url) return url;
+      try {
+        const u = new URL(url);
+        const idx = u.pathname.indexOf('/revision');
+        if (idx !== -1) {
+          u.pathname = u.pathname.slice(0, idx);
+        }
+        return u.toString();
+      } catch {
+        return url.replace(/\/revision\/[^?#]+(?=[?#]|$)/, '');
+      }
+    }
+
     return (
     <ul className={styles.list}>
       {episodes.map((ep) => (
@@ -53,7 +68,7 @@ export default function Home() {
           <p>Season: {ep.season} | Episode: {ep.episode}</p>             
           <p>{ep.description}</p>
           <img
-            src={ep.thumbnail_url}
+            src={sanitizeWikiaImageUrl(ep.thumbnail_url)}
             alt={ep.name}
             className={styles.image}
           />
