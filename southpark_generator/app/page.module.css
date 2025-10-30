@@ -1,0 +1,171 @@
+.container {
+  font-family: 'South Park', sans-serif;
+  min-height: 100vh;
+  padding: 40px 20px;
+  text-align: center;
+  background: #ffbfca;
+  color: #3a2b2f;
+}
+
+.header {
+  max-width: 900px;
+  margin: 0 auto 24px auto;
+}
+
+.title {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.subtitle {
+  margin: 8px 0 0 0;
+  font-size: 18px;
+  color: #7a405d;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin: 24px 0 16px 0;
+}
+
+.buttonPrimary {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #ff4da6;
+  color: #ffffff;
+  border: 2px solid #ff4da6;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.08s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 6px 14px rgba(255, 77, 166, 0.25);
+}
+
+.buttonPrimary:hover {
+  background: #ff66b3;
+}
+
+.buttonPrimary:active {
+  transform: translateY(1px);
+}
+
+.buttonSecondary {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #ffebf3;
+  color: #b30068;
+  border: 2px solid #ffc2dd;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.08s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.buttonSecondary:hover {
+  background: #fff6fa;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.item {
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffebf3;
+  border: 1px solid #ffe0ef;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(221, 87, 146, 0.12);
+}
+
+.episodeContainer {
+  margin: 0 auto;
+  max-width: 600px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffebf3;
+  border: 2px solid #ffc2dd;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(221, 87, 146, 0.12);
+}
+
+.name {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  color: #000000;
+}
+
+.meta {
+  color: #ff6bc1;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.description {
+  text-align: center;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.characters {
+  margin: 16px 0;
+  width: 100%;
+}
+
+.charactersLabel {
+  font-weight: 600;
+  color: #b30068;
+  margin-bottom: 8px;
+}
+
+.charactersList {
+  color: #7a405d;
+  font-size: 14px;
+  line-height: 1.8;
+  word-wrap: break-word;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ffe0ef;
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .episodeContainer {
+    padding: 16px;
+  }
+
+  .charactersList {
+    font-size: 13px;
+  }
+}
