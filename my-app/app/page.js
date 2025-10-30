@@ -46,15 +46,20 @@ export default function Home() {
     }
 
     return (
-      <div className={styles.episodeList}>
-        {episodes.map((episode) => (
-          <div key={episode.id} className={styles.episodeCard}>
-            <h2>{episode.title}</h2>
-            <p>Season: {episode.season}, Episode: {episode.episode}</p>
-            <img src={episode.image} alt={episode.title} className={styles.episodeImage} />
-          </div>
-        ))}
-      </div>
-    );
+    <ul className={styles.list}>
+      {episodes.map((ep) => (
+        <li key={ep.id} className={styles.item}>
+          <h3>{ep.name}</h3>                   
+          <p>Season: {ep.season} | Episode: {ep.episode}</p>             
+          <p>{ep.description}</p>
+          <img
+            src={ep.thumbnail_url}
+            alt={ep.name}
+            className={styles.image}
+          />
+        </li>
+      ))}
+    </ul>
+  );
   }
 }
